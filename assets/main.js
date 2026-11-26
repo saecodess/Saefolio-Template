@@ -742,13 +742,13 @@
   const copyDiscordBtn = document.querySelector('#copy-discord');
   copyDiscordBtn?.addEventListener('click', async () => {
     try {
-      await navigator.clipboard.writeText('@yourhandle');
-      copyDiscordBtn.textContent = 'Copied @yourhandle';
+      await navigator.clipboard.writeText(window.PORTFOLIO_CONFIG.socials.discord.username);
+      copyDiscordBtn.textContent = 'Copied ' + window.PORTFOLIO_CONFIG.socials.discord.username;
       setTimeout(() => {
         copyDiscordBtn.textContent = 'Copy handle';
       }, 2200);
     } catch {
-      copyDiscordBtn.textContent = '@yourhandle';
+      copyDiscordBtn.textContent = window.PORTFOLIO_CONFIG.socials.discord.username;
     }
   });
 
